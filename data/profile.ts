@@ -67,7 +67,7 @@ export const profileData: ProfileData = {
   whatsappNumber: "97333249279",
   whatsappUrl:
     "https://wa.me/97333249279?text=Hi%20Mohamed%20Sali%20Hesham%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect.",
-  resumeUrl: "/AMS%20Hesham%20ATS%20Resume.pdf",
+  resumeUrl: "/Mohamed_Sali_Hesham_Full_Stack_Developer.pdf",
   avatarUrl: "/avatar.webp",
   siteUrl:
     process.env.NEXT_PUBLIC_SITE_URL || "https://salihesham.vercel.app",

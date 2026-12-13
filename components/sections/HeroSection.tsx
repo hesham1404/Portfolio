@@ -268,7 +268,7 @@ export function HeroSection() {
               <MagneticButton cursorText="PDF">
                 <a
                   href={profileData.resumeUrl}
-                  download="Mohamed_Sali_Hesham_Resume.pdf"
+                  download="Mohamed_Sali_Hesham_Full_Stack_Developer.pdf"
                   className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-6 py-3.5 text-sm font-semibold text-[var(--foreground)] transition hover:border-indigo-400/50 hover:bg-indigo-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                 >
                   <Download className="h-4 w-4 text-cyan-400" />
