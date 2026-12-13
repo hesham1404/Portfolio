@@ -1,26 +1,137 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8f9fc;
+  --foreground: #090d16;
+  --muted: #525d73;
+  --surface: rgba(255, 255, 255, 0.92);
+  --surface-elevated: #ffffff;
+  --glass: rgba(255, 255, 255, 0.82);
+  --border: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+}
+
+.dark {
+  --background: #03050c;
+  --foreground: #f4f6fb;
+  --muted: #8b96ad;
+  --surface: rgba(10, 14, 27, 0.86);
+  --surface-elevated: #0e1426;
+  --glass: rgba(7, 10, 20, 0.78);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --font-display: var(--font-space-grotesk);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+section {
+  contain: layout style;
+}
+
+/* Luxury layered shadow without expensive multi-card backdrop-filter blur */
+.luxury-card {
+  contain: layout style;
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
+    0 20px 48px -24px rgba(0, 0, 0, 0.55);
+}
+
+.light .luxury-card {
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.95) inset,
+    0 18px 42px -22px rgba(15, 23, 42, 0.12);
+}
+
+/* Zero-filter micro-grain texture promoted to its own composited layer */
+.noise-overlay {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.045) 0.5px,
+    transparent 0.5px
+  );
+  background-size: 3px 3px;
+  transform: translateZ(0);
+  contain: strict;
+}
+
+.light .noise-overlay {
+  background-image: radial-gradient(
+    rgba(15, 23, 42, 0.035) 0.5px,
+    transparent 0.5px
+  );
+}
+
+/* Architectural hairline grid in hero */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 72% 62% at 50% 42%, black 15%, transparent 100%);
+}
+
+/* Editorial hairline divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--border-strong) 20%,
+    rgba(99, 102, 241, 0.28) 50%,
+    var(--border-strong) 80%,
+    transparent 100%
+  );
+}
+
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
 }

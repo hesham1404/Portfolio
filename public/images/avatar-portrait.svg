@@ -1,0 +1,42 @@
+<svg width="800" height="800" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B18"/>
+      <stop offset="50%" stop-color="#111733"/>
+      <stop offset="100%" stop-color="#050812"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(560 220) rotate(130) scale(440)">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.48"/>
+      <stop offset="55%" stop-color="#8B5CF6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 620) rotate(40) scale(400)">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="180" y1="160" x2="640" y2="660" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="50%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="silhouette" x1="400" y1="200" x2="400" y2="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#222C54"/>
+      <stop offset="100%" stop-color="#0B1024"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <rect width="800" height="800" fill="url(#glow1)"/>
+  <rect width="800" height="800" fill="url(#glow2)"/>
+
+  <!-- Clean orbital rings -->
+  <circle cx="400" cy="360" r="260" stroke="url(#accent)" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 10"/>
+  <circle cx="400" cy="360" r="196" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+  <!-- Stylized portrait silhouette (clean, zero overlapping text boxes) -->
+  <circle cx="400" cy="300" r="106" fill="url(#silhouette)" stroke="url(#accent)" stroke-opacity="0.55" stroke-width="2.5"/>
+  <path d="M180 790C180 612 278 492 400 492C522 492 620 612 620 790V800H180V790Z" fill="url(#silhouette)" stroke="url(#accent)" stroke-opacity="0.4" stroke-width="2.5"/>
+
+  <!-- Monogram crest -->
+  <text x="400" y="322" text-anchor="middle" fill="url(#accent)" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="700" letter-spacing="4">SH</text>
+</svg>

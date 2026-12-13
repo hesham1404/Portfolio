@@ -1,0 +1,43 @@
+<svg width="1200" height="750" viewBox="0 0 1200 750" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090717"/>
+      <stop offset="55%" stop-color="#171136"/>
+      <stop offset="100%" stop-color="#0B132B"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="150" y1="150" x2="1050" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="50%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <circle cx="300" cy="200" r="300" fill="#8B5CF6" fill-opacity="0.18"/>
+  <circle cx="940" cy="540" r="320" fill="#6366F1" fill-opacity="0.18"/>
+
+  <!-- Role Pills -->
+  <rect x="140" y="130" width="220" height="58" rx="29" fill="rgba(139,92,246,0.16)" stroke="#A78BFA"/>
+  <text x="250" y="165" text-anchor="middle" fill="#DDD6FE" font-family="system-ui, sans-serif" font-size="17" font-weight="600">VOTER PORTAL</text>
+
+  <rect x="390" y="130" width="240" height="58" rx="29" fill="rgba(99,102,241,0.16)" stroke="#818CF8"/>
+  <text x="510" y="165" text-anchor="middle" fill="#C7D2FE" font-family="system-ui, sans-serif" font-size="17" font-weight="600">OBSERVER NODE</text>
+
+  <rect x="660" y="130" width="230" height="58" rx="29" fill="rgba(6,182,212,0.16)" stroke="#22D3EE"/>
+  <text x="775" y="165" text-anchor="middle" fill="#A5F3FC" font-family="system-ui, sans-serif" font-size="17" font-weight="600">ADMIN CONSOLE</text>
+
+  <!-- On-chain tally bars -->
+  <rect x="140" y="235" width="920" height="390" rx="26" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.2)"/>
+  <text x="195" y="295" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="24" font-weight="700">On-Chain Verifiable Tally</text>
+  <text x="195" y="325" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="14">Solidity Smart Contract · MetaMask Signed Ballots</text>
+
+  <rect x="195" y="365" width="810" height="44" rx="12" fill="rgba(30,41,59,0.7)"/>
+  <rect x="195" y="365" width="580" height="44" rx="12" fill="url(#accent)"/>
+  <text x="220" y="393" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Candidate A · 68.4% Verified Votes</text>
+
+  <rect x="195" y="435" width="810" height="44" rx="12" fill="rgba(30,41,59,0.7)"/>
+  <rect x="195" y="435" width="320" height="44" rx="12" fill="#334155"/>
+  <text x="220" y="463" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Candidate B · 31.6% Verified Votes</text>
+
+  <rect x="195" y="520" width="260" height="48" rx="14" fill="rgba(34,197,94,0.14)" stroke="rgba(34,197,94,0.4)"/>
+  <text x="325" y="550" text-anchor="middle" fill="#4ADE80" font-family="ui-monospace, monospace" font-size="14" font-weight="600">0 DOUBLE VOTES</text>
+</svg>

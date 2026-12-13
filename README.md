@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mohamed Sali Hesham A — Personal Portfolio
 
-## Getting Started
+A custom-crafted, dark-first Full-Stack Developer portfolio built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, **Lenis**, and **Resend**.
 
-First, run the development server:
+## Features
+
+- **Aesthetic & Motion**: Electric indigo/violet-to-cyan palette, film-grain noise texture, animated gradient mesh hero, masked text reveals, top scroll progress bar, 3D spotlight tilt cards, magnetic buttons, and a fine-pointer custom cursor.
+- **Dark / Light Theme Toggle**: Dark by default with persistent `localStorage` preference.
+- **Accessible & Smooth**: Lenis smooth scrolling, keyboard focus rings, semantic landmarks, and full `prefers-reduced-motion` support.
+- **Data-Driven Architecture**: All personal bio, skills, experience, projects, and education content lives in `/data/*.ts`.
+- **Working Contact API**: React Hook Form + Zod validation on client & server (`/api/contact`) powered by Resend.
+- **SEO Ready**: Dynamic Open Graph image, `sitemap.xml`, `robots.txt`, JSON-LD `Person` schema, custom `404`, and loading animation.
+
+## Local Setup
 
 ```bash
+# 1. Install dependencies
+npm install
+
+# 2. Configure environment variables
+cp .env.example .env.local
+# Fill in RESEND_API_KEY and NEXT_PUBLIC_SITE_URL in .env.local
+
+# 3. Start the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Customization
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Profile, Bio, Stats & Contact**: Edit `data/profile.ts`
+- **Skills & Marquee**: Edit `data/skills.ts`
+- **Experience Timeline**: Edit `data/experience.ts`
+- **Projects & Categories**: Edit `data/projects.ts`
+- **Education**: Edit `data/education.ts`
+- **Images & Resume**:
+  - Replace `public/images/avatar-portrait.svg` (and update `avatarUrl` in `data/profile.ts`) with your portrait photo.
+  - Replace the SVG thumbnails in `public/images/projects/` with real application screenshots.
+  - Replace `public/resume.pdf` with your latest CV PDF.
 
-## Learn More
+## Deploy to Vercel
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push the repository to GitHub.
+2. Import the project in [Vercel](https://vercel.com/new).
+3. Set the Environment Variables in Vercel Project Settings:
+   - `NEXT_PUBLIC_SITE_URL`
+   - `RESEND_API_KEY`
+   - `CONTACT_TO_EMAIL`
+   - `CONTACT_FROM_EMAIL`
+4. Click **Deploy**.

@@ -1,0 +1,45 @@
+<svg width="1200" height="750" viewBox="0 0 1200 750" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050B14"/>
+      <stop offset="55%" stop-color="#0A1B2A"/>
+      <stop offset="100%" stop-color="#111634"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="160" y1="200" x2="1040" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="50%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <circle cx="240" cy="360" r="280" fill="#10B981" fill-opacity="0.13"/>
+  <circle cx="900" cy="360" r="320" fill="#6366F1" fill-opacity="0.16"/>
+
+  <!-- n8n Pipeline Connectors -->
+  <path d="M320 375 H490 M690 375 H860 M690 375 C760 375 760 220 860 220 M690 375 C760 375 760 530 860 530" stroke="url(#accent)" stroke-width="3"/>
+
+  <!-- Node 1: WhatsApp Cloud API -->
+  <rect x="110" y="305" width="210" height="140" rx="22" fill="rgba(15,23,42,0.9)" stroke="#34D399" stroke-width="2"/>
+  <text x="215" y="365" text-anchor="middle" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="18" font-weight="700">WhatsApp API</text>
+  <text x="215" y="395" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="13">Incoming Webhook</text>
+
+  <!-- Node 2: n8n + OpenAI GPT -->
+  <rect x="490" y="295" width="200" height="160" rx="24" fill="rgba(15,23,42,0.92)" stroke="url(#accent)" stroke-width="2.5"/>
+  <text x="590" y="362" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="20" font-weight="700">n8n + GPT</text>
+  <text x="590" y="395" text-anchor="middle" fill="#67E8F9" font-family="ui-monospace, monospace" font-size="13">AI Agent Engine</text>
+
+  <!-- Node 3a: PostgreSQL -->
+  <rect x="860" y="160" width="220" height="115" rx="20" fill="rgba(15,23,42,0.88)" stroke="#818CF8"/>
+  <text x="970" y="212" text-anchor="middle" fill="#C7D2FE" font-family="system-ui, sans-serif" font-size="17" font-weight="600">PostgreSQL</text>
+  <text x="970" y="238" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">Context Memory</text>
+
+  <!-- Node 3b: WhatsApp Reply -->
+  <rect x="860" y="318" width="220" height="115" rx="20" fill="rgba(15,23,42,0.88)" stroke="#22D3EE"/>
+  <text x="970" y="370" text-anchor="middle" fill="#A5F3FC" font-family="system-ui, sans-serif" font-size="17" font-weight="600">Instant Reply</text>
+  <text x="970" y="396" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">24/7 Support Flow</text>
+
+  <!-- Node 3c: Google Sheets -->
+  <rect x="860" y="476" width="220" height="115" rx="20" fill="rgba(15,23,42,0.88)" stroke="#34D399"/>
+  <text x="970" y="528" text-anchor="middle" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="17" font-weight="600">Google Sheets</text>
+  <text x="970" y="554" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">CRM Lead Sync</text>
+</svg>
