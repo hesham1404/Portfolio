@@ -178,7 +178,10 @@ export function SkillsSection() {
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => setActiveGroupId(tab.id)}
+                  onClick={() => {
+                    setActiveGroupId(tab.id);
+                    setHoveredSkill(null);
+                  }}
                   className={cn(
                     "relative whitespace-nowrap pb-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:pb-3",
                     isActive
@@ -354,46 +357,102 @@ export function SkillsSection() {
           </div>
         </div>
 
-        {/* Mobile View (< md): Compact Central Hub + Circular Floating Orb Cluster */}
-        <div className="mt-10 md:hidden">
-          <div className="mx-auto mb-8 flex h-36 w-36 flex-col items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] p-4 text-center shadow-[0_0_50px_-10px_rgba(99,102,241,0.4)]">
-            <TechLogo id={centerReadout.logo} className="h-7 w-7" />
-            <span className="mt-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-cyan-400">
-              {centerReadout.badge}
-            </span>
-            <p className="mt-0.5 font-display text-xs font-bold leading-tight text-[var(--foreground)]">
-              {centerReadout.title}
-            </p>
+        {/* Mobile View (< md): Classy Spotlight Readout Card + Tactile Bento Skill Grid */}
+        <div className="mt-8 space-y-5 md:hidden">
+          {/* Active Skill / Category Spotlight Banner */}
+          <div className="relative overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] p-5 shadow-[0_18px_48px_-18px_rgba(99,102,241,0.42)]">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-8 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-cyan-400/75 to-transparent"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full opacity-80 transition-all duration-300"
+              style={{
+                background: `radial-gradient(circle, ${centerReadout.glow} 0%, transparent 72%)`,
+              }}
+            />
+
+            <div className="relative z-10 flex items-center gap-4">
+              <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-strong)] bg-[var(--background)]/80 shadow-inner">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-2xl opacity-75"
+                  style={{
+                    background: `radial-gradient(circle, ${centerReadout.glow} 0%, transparent 72%)`,
+                  }}
+                />
+                <TechLogo id={centerReadout.logo} className="relative h-7 w-7" />
+              </div>
+
+              <div className="min-w-0 flex-1">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-400">
+                  {centerReadout.badge}
+                </span>
+                <p className="mt-0.5 truncate font-display text-lg font-bold tracking-tight text-[var(--foreground)]">
+                  {centerReadout.title}
+                </p>
+                <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-[var(--muted)]">
+                  {centerReadout.subtitle}
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-start justify-center gap-x-5 gap-y-6">
+          {/* 3-Column Obsidian Micro-Tile Grid */}
+          <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4">
             {galaxySkills
               .filter(
                 (item) =>
                   activeGroupId === "all" || item.groupId === activeGroupId
               )
-              .map((item) => (
-                <button
-                  key={item.name}
-                  type="button"
-                  onClick={() => setHoveredSkill(item)}
-                  className="flex w-20 flex-col items-center text-center focus-visible:outline-none"
-                >
-                  <div className="relative flex h-12 w-12 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)]">
+              .map((item) => {
+                const isSelected = hoveredSkill?.name === item.name;
+                return (
+                  <button
+                    key={item.name}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() =>
+                      setHoveredSkill((prev) =>
+                        prev?.name === item.name ? null : item
+                      )
+                    }
+                    className={cn(
+                      "group/tile relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border px-2 py-3.5 text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400",
+                      isSelected
+                        ? "border-cyan-400/60 bg-indigo-500/12 shadow-[0_10px_28px_-10px_rgba(34,211,238,0.45)]"
+                        : "border-[var(--border)] bg-[var(--surface)]/80 hover:border-indigo-400/40"
+                    )}
+                  >
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute -inset-2 -z-10 rounded-full opacity-75"
+                      className={cn(
+                        "pointer-events-none absolute -top-3 h-14 w-14 rounded-full transition-opacity duration-200",
+                        isSelected ? "opacity-95" : "opacity-55"
+                      )}
                       style={{
                         background: `radial-gradient(circle, ${item.glow} 0%, transparent 72%)`,
                       }}
                     />
-                    <TechLogo id={item.logo} className="h-5 w-5" />
-                  </div>
-                  <span className="mt-2 font-mono text-[10px] font-semibold leading-tight text-[var(--foreground)]">
-                    {item.name}
-                  </span>
-                </button>
-              ))}
+
+                    <div className="relative z-10 flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--background)]/75">
+                      <TechLogo id={item.logo} className="h-5 w-5" />
+                    </div>
+
+                    <span
+                      className={cn(
+                        "relative z-10 mt-2 line-clamp-1 font-mono text-[10px] font-semibold tracking-tight transition-colors",
+                        isSelected
+                          ? "text-cyan-300"
+                          : "text-[var(--foreground)]/90"
+                      )}
+                    >
+                      {item.name}
+                    </span>
+                  </button>
+                );
+              })}
           </div>
         </div>
       </div>
