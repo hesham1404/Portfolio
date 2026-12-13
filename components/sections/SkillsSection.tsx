@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { RotateCw } from "lucide-react";
 import { skillGroups, type SkillItem } from "@/data/skills";
 import { usePrefersReducedMotion } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/utils";
@@ -61,10 +62,22 @@ const DEFAULT_ROLES: Record<string, string> = {
   Cloudinary: "Cloud media storage & image optimization",
 };
 
+const MOBILE_ORBITS = [
+  { id: "core", label: "Core", count: 5 },
+  { id: "web", label: "Web & Data", count: 9 },
+  { id: "tools", label: "Tooling", count: 9 },
+  { id: "edge", label: "Edge & AI", count: 4 },
+] as const;
+
+type MobileOrbitId = (typeof MOBILE_ORBITS)[number]["id"];
+
 export function SkillsSection() {
   const prefersReducedMotion = usePrefersReducedMotion();
   const [activeGroupId, setActiveGroupId] = useState<string>("all");
   const [hoveredSkill, setHoveredSkill] = useState<GalaxySkill | null>(null);
+  const [mobileOrbitId, setMobileOrbitId] = useState<MobileOrbitId>("core");
+  const [mobileSelectedIdx, setMobileSelectedIdx] = useState<number>(0);
+  const [mobileWheelDeg, setMobileWheelDeg] = useState<number>(0);
 
   const galaxySkills = useMemo<GalaxySkill[]>(() => {
     const flat: Array<SkillItem & { groupId: string; groupTitle: string }> = [];
@@ -115,6 +128,43 @@ export function SkillsSection() {
   );
 
   const activeGroup = skillGroups.find((g) => g.id === activeGroupId);
+
+  const mobileOrbitSkills = useMemo<GalaxySkill[]>(() => {
+    if (activeGroupId !== "all") {
+      return galaxySkills.filter((item) => item.groupId === activeGroupId);
+    }
+    switch (mobileOrbitId) {
+      case "core":
+        return galaxySkills.filter((item) => item.ring === 1);
+      case "web":
+        return galaxySkills.filter((item) => item.ring === 2);
+      case "tools":
+        return galaxySkills.filter((item) => item.groupId === "tools");
+      case "edge":
+        return galaxySkills.filter((item) => item.groupId === "differentiators");
+    }
+  }, [activeGroupId, galaxySkills, mobileOrbitId]);
+
+  const safeMobileIdx =
+    mobileOrbitSkills.length > 0
+      ? mobileSelectedIdx % mobileOrbitSkills.length
+      : 0;
+  const activeMobileSkill =
+    mobileOrbitSkills[safeMobileIdx] ?? mobileOrbitSkills[0];
+
+  const selectMobileOrb = (nextIdx: number, count: number): void => {
+    if (count <= 0) return;
+    const targetMod = -(nextIdx * 360) / count;
+    setMobileSelectedIdx(nextIdx);
+    setMobileWheelDeg((prev) => {
+      const normalizedPrev = ((prev % 360) + 360) % 360;
+      const normalizedTarget = ((targetMod % 360) + 360) % 360;
+      let delta = normalizedTarget - normalizedPrev;
+      if (delta > 180) delta -= 360;
+      if (delta < -180) delta += 360;
+      return prev + delta;
+    });
+  };
 
   const centerReadout = hoveredSkill
     ? {
@@ -181,6 +231,8 @@ export function SkillsSection() {
                   onClick={() => {
                     setActiveGroupId(tab.id);
                     setHoveredSkill(null);
+                    setMobileSelectedIdx(0);
+                    setMobileWheelDeg(0);
                   }}
                   className={cn(
                     "relative whitespace-nowrap pb-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:pb-3",
@@ -357,102 +409,210 @@ export function SkillsSection() {
           </div>
         </div>
 
-        {/* Mobile View (< md): Classy Spotlight Readout Card + Tactile Bento Skill Grid */}
+        {/* Mobile View (< md): Interactive Rotating Solar Orbit Dial */}
         <div className="mt-8 space-y-5 md:hidden">
-          {/* Active Skill / Category Spotlight Banner */}
-          <div className="relative overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] p-5 shadow-[0_18px_48px_-18px_rgba(99,102,241,0.42)]">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-8 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-cyan-400/75 to-transparent"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full opacity-80 transition-all duration-300"
-              style={{
-                background: `radial-gradient(circle, ${centerReadout.glow} 0%, transparent 72%)`,
-              }}
-            />
-
-            <div className="relative z-10 flex items-center gap-4">
-              <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-strong)] bg-[var(--background)]/80 shadow-inner">
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-2xl opacity-75"
-                  style={{
-                    background: `radial-gradient(circle, ${centerReadout.glow} 0%, transparent 72%)`,
-                  }}
-                />
-                <TechLogo id={centerReadout.logo} className="relative h-7 w-7" />
-              </div>
-
-              <div className="min-w-0 flex-1">
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-400">
-                  {centerReadout.badge}
-                </span>
-                <p className="mt-0.5 truncate font-display text-lg font-bold tracking-tight text-[var(--foreground)]">
-                  {centerReadout.title}
-                </p>
-                <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-[var(--muted)]">
-                  {centerReadout.subtitle}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* 3-Column Obsidian Micro-Tile Grid */}
-          <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4">
-            {galaxySkills
-              .filter(
-                (item) =>
-                  activeGroupId === "all" || item.groupId === activeGroupId
-              )
-              .map((item) => {
-                const isSelected = hoveredSkill?.name === item.name;
+          {/* Constellation Orbit Switcher when viewing All */}
+          {activeGroupId === "all" ? (
+            <div className="flex flex-wrap items-center justify-center gap-1.5">
+              {MOBILE_ORBITS.map((orbit) => {
+                const isCurrent = mobileOrbitId === orbit.id;
                 return (
                   <button
-                    key={item.name}
+                    key={orbit.id}
                     type="button"
-                    aria-pressed={isSelected}
-                    onClick={() =>
-                      setHoveredSkill((prev) =>
-                        prev?.name === item.name ? null : item
-                      )
-                    }
+                    onClick={() => {
+                      setMobileOrbitId(orbit.id);
+                      setMobileSelectedIdx(0);
+                      setMobileWheelDeg(0);
+                    }}
                     className={cn(
-                      "group/tile relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border px-2 py-3.5 text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400",
-                      isSelected
-                        ? "border-cyan-400/60 bg-indigo-500/12 shadow-[0_10px_28px_-10px_rgba(34,211,238,0.45)]"
-                        : "border-[var(--border)] bg-[var(--surface)]/80 hover:border-indigo-400/40"
+                      "relative rounded-full border px-3 py-1 font-mono text-[10px] font-semibold transition-colors",
+                      isCurrent
+                        ? "border-cyan-400/60 bg-cyan-500/15 text-cyan-300"
+                        : "border-[var(--border)] bg-[var(--surface)]/70 text-[var(--muted)]"
                     )}
                   >
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "pointer-events-none absolute -top-3 h-14 w-14 rounded-full transition-opacity duration-200",
-                        isSelected ? "opacity-95" : "opacity-55"
-                      )}
-                      style={{
-                        background: `radial-gradient(circle, ${item.glow} 0%, transparent 72%)`,
-                      }}
-                    />
-
-                    <div className="relative z-10 flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--background)]/75">
-                      <TechLogo id={item.logo} className="h-5 w-5" />
-                    </div>
-
-                    <span
-                      className={cn(
-                        "relative z-10 mt-2 line-clamp-1 font-mono text-[10px] font-semibold tracking-tight transition-colors",
-                        isSelected
-                          ? "text-cyan-300"
-                          : "text-[var(--foreground)]/90"
-                      )}
-                    >
-                      {item.name}
-                    </span>
+                    {orbit.label} ({orbit.count})
                   </button>
                 );
               })}
+            </div>
+          ) : null}
+
+          {/* Live 310px Rotating Orbit Wheel */}
+          <div className="relative mx-auto flex h-[310px] w-[310px] items-center justify-center">
+            {/* Outer ambient halo ring */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute h-[286px] w-[286px] rounded-full border border-dashed border-indigo-400/20"
+            />
+            {/* Primary 112px radius orbit track */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute h-[224px] w-[224px] rounded-full border border-dashed border-cyan-400/35"
+            />
+
+            {/* Energy Tether Beam connecting Center Hub to 12 o'clock spotlight */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-[52px] z-10 h-[56px] w-[2px] -translate-x-1/2 rounded-full bg-gradient-to-b from-cyan-300 via-indigo-400 to-transparent shadow-[0_0_14px_rgba(34,211,238,0.9)]"
+            />
+
+            {/* Central Active Tech Core (stationary, animates text on switch) */}
+            {activeMobileSkill ? (
+              <div className="relative z-20 flex h-[116px] w-[116px] flex-col items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] p-3 text-center shadow-[0_0_56px_-8px_rgba(99,102,241,0.55)]">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-5 -z-10 rounded-full opacity-90 transition-all duration-300"
+                  style={{
+                    background: `radial-gradient(circle, ${activeMobileSkill.glow} 0%, transparent 72%)`,
+                  }}
+                />
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={activeMobileSkill.name}
+                    initial={
+                      prefersReducedMotion
+                        ? false
+                        : { opacity: 0, scale: 0.9 }
+                    }
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={
+                      prefersReducedMotion
+                        ? undefined
+                        : { opacity: 0, scale: 0.9 }
+                    }
+                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    className="flex flex-col items-center"
+                  >
+                    <TechLogo
+                      id={activeMobileSkill.logo}
+                      className="h-7 w-7"
+                    />
+                    <span className="mt-1.5 font-mono text-[8px] font-semibold uppercase tracking-[0.18em] text-cyan-400">
+                      {activeMobileSkill.groupTitle.split(" ")[0]}
+                    </span>
+                    <p className="mt-0.5 line-clamp-2 font-display text-[11px] font-bold leading-tight text-[var(--foreground)]">
+                      {activeMobileSkill.name}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            ) : null}
+
+            {/* Rotating Wheel of Skill Orbs */}
+            <motion.div
+              animate={{ rotate: prefersReducedMotion ? 0 : mobileWheelDeg }}
+              transition={{ type: "spring", stiffness: 170, damping: 22 }}
+              className="pointer-events-none absolute inset-0"
+            >
+              {mobileOrbitSkills.map((item, idx) => {
+                const count = mobileOrbitSkills.length;
+                const radius = 112;
+                const angleRad =
+                  ((-90 + (idx * 360) / count) * Math.PI) / 180;
+                const x = Math.round(Math.cos(angleRad) * radius);
+                const y = Math.round(Math.sin(angleRad) * radius);
+                const isSelected = idx === safeMobileIdx;
+
+                return (
+                  <div
+                    key={item.name}
+                    style={{
+                      transform: `translate3d(${x}px, ${y}px, 0)`,
+                    }}
+                    className="pointer-events-auto absolute left-1/2 top-1/2 -ml-[22px] -mt-[22px]"
+                  >
+                    <motion.button
+                      type="button"
+                      aria-label={`Select ${item.name}`}
+                      aria-pressed={isSelected}
+                      animate={{
+                        rotate: prefersReducedMotion ? 0 : -mobileWheelDeg,
+                        scale: isSelected ? 1.18 : 0.94,
+                      }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 170,
+                        damping: 22,
+                      }}
+                      onClick={() => selectMobileOrb(idx, count)}
+                      className={cn(
+                        "relative flex h-11 w-11 items-center justify-center rounded-full border bg-[var(--surface-elevated)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400",
+                        isSelected
+                          ? "z-30 border-cyan-400 shadow-[0_0_26px_-2px_rgba(34,211,238,0.75)]"
+                          : "border-[var(--border-strong)] opacity-80 hover:opacity-100"
+                      )}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "pointer-events-none absolute -inset-2 -z-10 rounded-full transition-opacity",
+                          isSelected ? "opacity-100" : "opacity-60"
+                        )}
+                        style={{
+                          background: `radial-gradient(circle, ${item.glow} 0%, transparent 72%)`,
+                        }}
+                      />
+                      <TechLogo id={item.logo} className="h-5 w-5" />
+                    </motion.button>
+                  </div>
+                );
+              })}
+            </motion.div>
+          </div>
+
+          {/* Active Skill Detail Card + Spin Button */}
+          {activeMobileSkill ? (
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-4 py-3 shadow-[0_12px_32px_-16px_rgba(99,102,241,0.4)]">
+              <div className="min-w-0">
+                <p className="truncate font-display text-sm font-bold text-[var(--foreground)]">
+                  {activeMobileSkill.name}
+                </p>
+                <p className="mt-0.5 line-clamp-1 text-xs text-[var(--muted)]">
+                  {activeMobileSkill.role}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() =>
+                  selectMobileOrb(
+                    (safeMobileIdx + 1) % mobileOrbitSkills.length,
+                    mobileOrbitSkills.length
+                  )
+                }
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-cyan-400/40 bg-cyan-500/12 px-3 py-1.5 font-mono text-[10px] font-semibold text-cyan-300 transition active:scale-95"
+              >
+                <RotateCw className="h-3 w-3" />
+                Spin
+              </button>
+            </div>
+          ) : null}
+
+          {/* Quick-Jump Skill Chips */}
+          <div className="flex flex-wrap justify-center gap-1.5">
+            {mobileOrbitSkills.map((item, idx) => {
+              const isSelected = idx === safeMobileIdx;
+              return (
+                <button
+                  key={item.name}
+                  type="button"
+                  onClick={() =>
+                    selectMobileOrb(idx, mobileOrbitSkills.length)
+                  }
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] font-medium transition-all",
+                    isSelected
+                      ? "border-cyan-400/60 bg-indigo-500/15 text-cyan-300 shadow-[0_0_14px_-4px_rgba(34,211,238,0.5)]"
+                      : "border-[var(--border)] bg-[var(--surface)]/70 text-[var(--muted)]"
+                  )}
+                >
+                  <TechLogo id={item.logo} className="h-3 w-3" />
+                  <span>{item.name}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
